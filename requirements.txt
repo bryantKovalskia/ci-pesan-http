@@ -1,0 +1,2 @@
+# Aplikasi hanya menggunakan standard library Python.
+# pytest dipasang terpisah pada tahap Install Dependencies di pipeline CI.
