@@ -27,8 +27,10 @@ def validasi(data):
     nama = str(data.get("nama", "")).strip()
     isi = str(data.get("isi", "")).strip()
 
-    if not nama and not isi:
-        raise DataTidakValid("Nama dan isi tidak boleh kosong")
+    if not nama:
+        raise DataTidakValid("Nama tidak boleh kosong")
+    if not isi:
+        raise DataTidakValid("Isi pesan tidak boleh kosong")
 
     return {"nama": nama, "isi": isi}
 
