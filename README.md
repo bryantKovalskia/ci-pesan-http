@@ -156,9 +156,14 @@ node --test web/tests/*.test.mjs
 
 | Kondisi | Commit | Workflow Run | Hasil |
 |---|---|---|---|
-| Berhasil ter-deploy | _diisi setelah eksekusi_ | _diisi setelah eksekusi_ | Checkout, Build, Testing, Deploy **Success**; situs live dapat diakses |
-| Gagal — deployment tertahan | _diisi setelah eksekusi_ | _diisi setelah eksekusi_ | Build **Success**, Testing **Failure**, Deploy **Skipped**; situs live tetap tersedia |
-| Pulih — berhasil ter-deploy kembali | _diisi setelah eksekusi_ | _diisi setelah eksekusi_ | Checkout, Build, Testing, Deploy **Success**; situs live menampilkan versi terbaru |
+| Berhasil ter-deploy (awal) | `64d7445` | Run #1 — [52548477600](https://github.com/bryantKovalskia/ci-pesan-http/actions/runs/52548477600) | Checkout, Build, Testing, Deploy **Success**; situs live **v1.0.0** (build #1) dapat diakses |
+| Gagal — deployment tertahan | `00bb003` | Run #2 — [52549043012](https://github.com/bryantKovalskia/ci-pesan-http/actions/runs/52549043012) | Build **Success**, Testing **Failure** (unit test JavaScript: 10 lulus, 2 gagal), Upload Artifact & Deploy **Skipped**; situs live tetap **v1.0.0** (commit `64d7445`) |
+| Pulih — berhasil ter-deploy kembali | `3197b86` | Run #3 — [52549343703](https://github.com/bryantKovalskia/ci-pesan-http/actions/runs/52549343703) | Checkout, Build, Testing, Deploy **Success**; situs live menampilkan **v1.1.0** (build #3, commit `3197b86`) |
+
+Verifikasi langsung aplikasi live:
+
+- Halaman aplikasi: <https://bryantkovalskia.github.io/ci-pesan-http/>
+- Metadata build: <https://bryantkovalskia.github.io/ci-pesan-http/build-info.json>
 
 ## Repository
 
