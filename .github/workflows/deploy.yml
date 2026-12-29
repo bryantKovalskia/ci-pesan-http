@@ -1,0 +1,81 @@
+name: Continuous Deployment
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-test:
+    name: Checkout → Build → Testing
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: 2. Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: 2. Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: 3. Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: 4. Build — Cek Sintaks Python
+        run: |
+          python -m compileall -q src scripts
+
+      - name: 4. Build — Bangun Situs Statis
+        env:
+          APP_NAME: ${{ vars.APP_NAME }}
+          APP_ENV: ${{ vars.APP_ENV }}
+          APP_VERSION: ${{ vars.APP_VERSION }}
+          APP_COMMIT: ${{ github.sha }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          python scripts/build.py --source web --output dist
+
+      - name: 5. Testing — Unit Test Python
+        run: |
+          pytest tests/ -v
+
+      - name: 5. Testing — Unit Test JavaScript
+        run: |
+          node --test web/tests/*.test.mjs
+
+      - name: 6. Upload Artifact Situs
+        uses: actions/upload-artifact@v7
+        with:
+          name: situs-pesan-http
+          path: dist/
+          retention-days: 7
+
+  deploy:
+    name: Deploy → GitHub Pages
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Download Artifact Situs
+        uses: actions/download-artifact@v8
+        with:
+          name: situs-pesan-http
+          path: dist
+
+      - name: 2. Deploy ke GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.DEPLOY_KEY }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: "deploy: ${{ github.event.head_commit.message }}"

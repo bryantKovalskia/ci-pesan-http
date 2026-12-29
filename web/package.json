@@ -1,0 +1,10 @@
+{
+  "name": "pesan-http-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aplikasi web statis Pesan HTTP untuk demo Continuous Deployment",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

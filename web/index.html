@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{APP_NAME}} — Live di GitHub Pages</title>
+  <meta name="description" content="Aplikasi web statis Pesan HTTP yang di-deploy otomatis ke GitHub Pages melalui pipeline Continuous Deployment.">
+  <meta name="theme-color" content="#0d213f">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./assets/styles.css?v={{ASSET_CSS_HASH}}">
+</head>
+<body>
+  <a class="skip-link" href="#form-pesan">Lewati ke formulir</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="{{APP_NAME}} — beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 8.5C6 6.57 7.57 5 9.5 5h13C24.43 5 26 6.57 26 8.5v9c0 1.93-1.57 3.5-3.5 3.5H15l-5.2 4.2c-.66.53-1.65.06-1.65-.79V21.2A3.5 3.5 0 0 1 6 17.7v-9.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M11 11.5h10M11 15.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>{{APP_NAME}}</strong>
+          <small>Web App · GitHub Pages</small>
+        </span>
+      </a>
+      <div class="header-chips" aria-label="Status aplikasi">
+        <span class="chip chip-live"><span class="dot" aria-hidden="true"></span>Live</span>
+        <span class="chip chip-env">{{APP_ENV}} · v{{APP_VERSION}}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="judul-hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Continuous Deployment · GitHub Actions</p>
+        <h1 id="judul-hero">Kirim pesan, lihat <span>respons HTTP</span>-nya.</h1>
+        <p class="lede">Versi web dari Aplikasi Pesan HTTP. Validasi dan penyimpanan berjalan di browser Anda — tanpa server, tanpa database, siap didemokan.</p>
+        <div class="hero-tags" aria-label="Endpoint yang didukung">
+          <span class="tag"><code>POST /pesan</code> → 201</span>
+          <span class="tag"><code>GET /pesan</code> → 200</span>
+          <span class="tag"><code>400</code> · <code>404</code></span>
+        </div>
+      </div>
+
+      <div class="pipeline-card" aria-hidden="true">
+        <div class="pipeline-top">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span class="pipeline-file">deploy.yml</span>
+          <span class="pipeline-ok"><i></i>success</span>
+        </div>
+        <ol class="pipeline-list">
+          <li>
+            <span class="step-no">1</span>
+            <span class="step-label"><strong>Checkout</strong><small>actions/checkout@v7</small></span>
+            <span class="step-tick">✓</span>
+          </li>
+          <li>
+            <span class="step-no">2</span>
+            <span class="step-label"><strong>Build</strong><small>python scripts/build.py</small></span>
+            <span class="step-tick">✓</span>
+          </li>
+          <li>
+            <span class="step-no">3</span>
+            <span class="step-label"><strong>Testing</strong><small>pytest + node --test</small></span>
+            <span class="step-tick">✓</span>
+          </li>
+          <li class="step-deploy">
+            <span class="step-no">4</span>
+            <span class="step-label"><strong>Deploy</strong><small>needs: build-and-test</small></span>
+            <span class="step-tick">✓</span>
+          </li>
+        </ol>
+        <div class="pipeline-url">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>bryantkovalskia.github.io/ci-pesan-http</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Area kerja pesan">
+      <article class="card form-card" aria-labelledby="judul-kirim">
+        <header class="card-head">
+          <div>
+            <p class="card-kicker">POST /pesan</p>
+            <h2 id="judul-kirim">Kirim Pesan</h2>
+          </div>
+          <span class="method-pill method-post">POST</span>
+        </header>
+
+        <form id="form-pesan" novalidate>
+          <div class="field" id="field-nama">
+            <label for="nama">Nama <span class="req" aria-hidden="true">*</span></label>
+            <input id="nama" name="nama" type="text" autocomplete="name" maxlength="40" placeholder="Contoh: Budi" aria-describedby="nama-hint nama-error" required>
+            <p class="hint" id="nama-hint">Ditampilkan pada kartu pesan (maks. 40 karakter).</p>
+            <p class="field-error" id="nama-error" role="alert"></p>
+          </div>
+
+          <div class="field" id="field-isi">
+            <label for="isi">Isi pesan <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="isi" name="isi" rows="4" maxlength="280" placeholder="Tulis pesan Anda di sini..." aria-describedby="isi-hint isi-error" required></textarea>
+            <div class="field-row">
+              <p class="hint" id="isi-hint">Spasi berlebih di awal dan akhir akan dirapikan.</p>
+              <span class="counter" id="counter">0 / 280</span>
+            </div>
+            <p class="field-error" id="isi-error" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="btn-kirim">
+              <span>Kirim Pesan</span>
+              <code>POST /pesan</code>
+            </button>
+            <button class="btn btn-ghost" type="reset" id="btn-reset">Bersihkan</button>
+          </div>
+        </form>
+      </article>
+
+      <aside class="card response-card" aria-labelledby="judul-respons">
+        <header class="card-head">
+          <div>
+            <p class="card-kicker">Simulasi respons</p>
+            <h2 id="judul-respons">Respons HTTP</h2>
+          </div>
+          <span class="status-pill status-neutral" id="status-pill">Menunggu</span>
+        </header>
+
+        <div class="response-meta">
+          <span class="method-pill method-get" id="resp-method">GET</span>
+          <code id="resp-path">/pesan</code>
+          <span class="resp-time" id="resp-time">—</span>
+        </div>
+
+        <pre class="json-output" id="resp-body" aria-live="polite">// kirim pesan untuk melihat respons</pre>
+        <p class="response-note" id="resp-note" aria-live="polite">Respons akan muncul di sini setelah Anda mengirim pesan.</p>
+      </aside>
+    </section>
+
+    <section class="card messages-card" aria-labelledby="judul-daftar">
+      <header class="messages-head">
+        <div>
+          <p class="card-kicker">GET /pesan</p>
+          <h2 id="judul-daftar">Daftar Pesan <span class="count-badge" id="jumlah-pesan">0</span></h2>
+        </div>
+        <button class="btn btn-small" type="button" id="btn-refresh">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 6.34M20 5v6h-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Muat ulang
+        </button>
+      </header>
+
+      <div class="message-list" id="daftar" aria-live="polite"></div>
+
+      <div class="empty-state" id="kosong">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M12 18.5C12 15.46 14.46 13 17.5 13h29C49.54 13 52 15.46 52 18.5v19c0 3.04-2.46 5.5-5.5 5.5H31l-10.4 8.4c-1.32 1.07-3.3.13-3.3-1.57V43.06A5.5 5.5 0 0 1 12 37.5v-19Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 24h20M22 32h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+        <strong>Belum ada pesan</strong>
+        <p>Kirim pesan pertama Anda melalui formulir di atas. Pesan akan tersimpan di browser ini.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>{{APP_NAME}}</strong>
+        <span>Dibangun dengan Python, JavaScript, dan GitHub Actions.</span>
+      </div>
+      <div class="footer-meta">
+        <span class="meta-pill">v{{APP_VERSION}}</span>
+        <span class="meta-pill">{{APP_ENV}}</span>
+        <span class="meta-text">commit <code>{{APP_COMMIT}}</code></span>
+        <span class="meta-text">build <code>#{{BUILD_NUMBER}}</code></span>
+        <span class="meta-cd"><i aria-hidden="true"></i>deploy otomatis</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/app.js?v={{ASSET_JS_HASH}}"></script>
+</body>
+</html>
