@@ -21,7 +21,7 @@ export function validasi(data) {
   const nama = typeof data.nama === "string" ? data.nama.trim() : "";
   const isi = typeof data.isi === "string" ? data.isi.trim() : "";
 
-  if (!nama) {
+  if (typeof data.nama !== "string") {
     throw new DataTidakValid("Nama tidak boleh kosong");
   }
   if (!isi) {
