@@ -36,7 +36,7 @@ def render_template(teks: str, konteks: dict[str, str]) -> str:
     """Ganti seluruh placeholder ``{{NAMA}}``; gagal bila ada yang tak dikenal."""
     def ganti(match: re.Match[str]) -> str:
         kunci = match.group(1)
-        if kunci not in konteks:
+        if kunci not in konteks
             raise KeyError(f"Placeholder tidak dikenal: {{{{{kunci}}}}}")
         return str(konteks[kunci])
 
